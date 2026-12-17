@@ -333,7 +333,7 @@ html.lock { overflow: hidden; }
 .kit-tab[aria-selected="true"] { background: var(--chip-bg); color: var(--chip-fg); border-color: var(--chip-bg); }
 .kit { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; }
 .shot { position: relative; margin: 0; border-radius: var(--r); overflow: hidden; background: var(--line); }
-.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shot img, .shot video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .shot.main { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
 .shot.side { aspect-ratio: 4 / 3; }
 .shot figcaption { position: absolute; left: 14px; bottom: 14px; background: rgba(20, 22, 20, .72); color: #FFFFFF; font: 600 13px/1 var(--body); padding: 9px 12px; border-radius: 999px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -909,8 +909,8 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
     { label: "Website · echtes Projekt", name: "Glitchworks Studio", tagline: "Spielestudio aus Niedersachsen", style: "Verspielt & digital",
       font: "'Space Grotesk', 'Arial Black', sans-serif", fontName: "Pixel-Logo & Grotesk", fontNote: "digital, verspielt, mit Glitch-Effekt", upper: true,
       colors: [["Void", "#0B0B12"], ["Cyan", "#00E5FF"], ["Pink", "#FF2E88"]], mock: ["#0B0B12", "#F4F4F8", "#00E5FF"],
-      live: "https://glitchworks.de",
-      shots: [["img/glitchworks-1.jpg", "Startseite mit animiertem Pixel-Logo"], ["img/glitchworks-2.jpg", "Scroll-Szenen: vom Gipfel bis in die Tiefsee"]],
+      live: "https://glitchworks.de", video: "img/glitchworks-scroll.mp4",
+      shots: [["img/glitchworks-1.jpg", "Startseite mit animiertem Pixel-Logo"], ["img/glitchworks-2.jpg", "Scroll-Szenen: auf den Gipfel und in die Tiefsee"]],
       items: ["One-Pager mit Scroll-Animationen", "Animiertes Pixel-Logo & Favicon", "Eigene Szene für jedes Spiel", "Optimiert für Handy & Desktop", "Discord-Anbindung, Impressum & Datenschutz"] },
     { label: "Kaffeerösterei", name: "Röstwerk Kessler", tagline: "Kleine Rösterei in der Altstadt", style: "Warm & handwerklich",
       font: "Georgia, 'Times New Roman', serif", fontName: "Klassische Serif", fontNote: "edel, ruhig, mit Tradition",
@@ -929,7 +929,9 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
     kit.innerHTML = `
       <figure class="shot main"><img src="${main[0]}" alt="${b.name}: ${main[1]}" width="1600" height="900"><figcaption>${main[1]}</figcaption></figure>
       <div class="kit-col">
-        <figure class="shot side"><img src="${side[0]}" alt="${b.name}: ${side[1]}" width="1600" height="1200" loading="lazy"><figcaption>${side[1]}</figcaption></figure>
+        <figure class="shot side">${b.video && !reduce
+          ? `<video src="${b.video}" poster="${b.video.replace(".mp4", ".jpg")}" autoplay muted loop playsinline preload="auto" aria-label="${b.name}: ${side[1]}"></video>`
+          : `<img src="${side[0]}" alt="${b.name}: ${side[1]}" width="1600" height="1200" loading="lazy">`}<figcaption>${side[1]}</figcaption></figure>
         <div class="kit-mock" style="--mb:${b.mock[0]};--mf:${b.mock[1]};--ma:${b.mock[2]}">
           <span class="tile-label">Markenvorschau</span>
           <div class="mock-name"><b style="font-family:${b.font}${b.upper ? ";text-transform:uppercase" : ""}">${b.name}</b><small>${b.tagline}</small></div>
@@ -957,7 +959,7 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
     kitIndex = i;
     if (had && !reduce) { kit.classList.remove("anim"); void kit.offsetWidth; kit.classList.add("anim"); }
     kit.querySelectorAll(".tile").forEach((t) => t.classList.add("glow"));
-    [...tabs.children].forEach((t, j) => { const b = t.querySelector(".bar"); if (b) { b.classList.remove("run"); if (j === i && kitAuto) { void b.offsetWidth; b.classList.add("run"); } } });
+    [...tabs.children].forEach((t, j) => { const b = t.querySelector(".bar"); if (b) { b.style.animationDuration = brands[j].video ? "17.5s" : ""; b.classList.remove("run"); if (j === i && kitAuto) { void b.offsetWidth; b.classList.add("run"); } } });
     if (typeof parallaxShots === "function") parallaxShots();
   }
   brands.forEach((b, i) => {
@@ -1279,7 +1281,8 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
       const r = f.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight) return;
       const c = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-      f.querySelector("img").style.setProperty("--py", (c * -40).toFixed(1) + "px");
+      const img = f.querySelector("img"); // Videos bleiben ohne Parallax
+      if (img) img.style.setProperty("--py", (c * -40).toFixed(1) + "px");
     });
   }
   addEventListener("scroll", () => requestAnimationFrame(parallaxShots), { passive: true });
@@ -1290,7 +1293,12 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
   if (kitWrap && "IntersectionObserver" in window) {
     let vis = false, hov = false;
     const upd = () => kitWrap.classList.toggle("kit-paused", !vis || hov);
-    new IntersectionObserver(([e]) => { vis = e.isIntersecting; upd(); }, { threshold: 0.25 }).observe(kitWrap);
+    new IntersectionObserver(([e]) => {
+      vis = e.isIntersecting; upd();
+      // Video im Beispiel läuft nur, wenn man es sieht, und startet dann von vorn
+      const v = kit.querySelector("video");
+      if (v) { if (vis) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); }
+    }, { threshold: 0.25 }).observe(kitWrap);
     kitWrap.addEventListener("pointerenter", () => { hov = true; upd(); });
     kitWrap.addEventListener("pointerleave", () => { hov = false; upd(); });
     upd();
