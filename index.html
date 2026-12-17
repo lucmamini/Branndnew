@@ -625,9 +625,9 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
         <p class="hero-note">Schneller und günstiger als bei klassischen Agenturen.</p>
       </div>
       <div class="stack" id="stack" role="button" tabindex="0" aria-label="Beispiel-Brandkits ansehen">
-        <figure class="sc" data-pos="0" data-k="0"><img src="img/kessler-2.jpg" alt="Brandkit-Beispiel Röstwerk Kessler, Kaffeerösterei" width="800" height="600"><figcaption>Röstwerk Kessler · Kaffeerösterei</figcaption></figure>
-        <figure class="sc" data-pos="1" data-k="1"><img src="img/nordlicht-2.jpg" alt="Brandkit-Beispiel Nordlicht, Physiotherapie" width="800" height="600"><figcaption>Nordlicht · Physiotherapie</figcaption></figure>
-        <figure class="sc" data-pos="2" data-k="2"><img src="img/kraft-2.jpg" alt="Brandkit-Beispiel Dachbau Kraft, Dachdecker" width="800" height="600"><figcaption>Dachbau Kraft · Dachdecker</figcaption></figure>
+        <figure class="sc" data-pos="0" data-k="0"><img src="img/glitchworks-2.jpg" alt="Echtes Projekt: Website von Glitchworks Studio auf Laptop und Handy" width="800" height="600"><figcaption>Glitchworks Studio · Website, live</figcaption></figure>
+        <figure class="sc" data-pos="1" data-k="1"><img src="img/kessler-2.jpg" alt="Brandkit-Beispiel Röstwerk Kessler, Kaffeerösterei" width="800" height="600"><figcaption>Röstwerk Kessler · Kaffeerösterei</figcaption></figure>
+        <figure class="sc" data-pos="2" data-k="2"><img src="img/nordlicht-2.jpg" alt="Brandkit-Beispiel Nordlicht, Physiotherapie" width="800" height="600"><figcaption>Nordlicht · Physiotherapie</figcaption></figure>
       </div>
 
     </div>
@@ -666,11 +666,11 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
       <div class="sec-head">
         <span class="eyebrow">Beispiele</span>
         <h2>So sieht ein Brandkit bei uns aus.</h2>
-        <p class="lead">Drei Musterfirmen, drei komplett verschiedene Auftritte. Wähle eine Branche und sieh dir an, wie Logo, Drucksachen und Beschilderung im echten Einsatz wirken.</p>
+        <p class="lead">Vorne ein echtes Projekt, das schon live ist, dahinter zwei Musterfirmen. Wähle ein Beispiel und sieh dir an, wie Website, Logo, Drucksachen und Beschilderung im Einsatz wirken.</p>
       </div>
       <div class="kit-tabs" role="tablist" aria-label="Musterfirmen" id="kit-tabs"></div>
       <div class="kit" id="kit" role="tabpanel"></div>
-      <p class="kit-note">Alle Firmen sind frei erfunden. Genau diese Bausteine bekommst du in deinem Paket, gestaltet für deine Firma.</p>
+      <p class="kit-note">Glitchworks Studio ist ein echtes Projekt und live auf <a href="https://glitchworks.de" target="_blank" rel="noopener">glitchworks.de</a>. Röstwerk Kessler und Nordlicht sind frei erfunden. Genau diese Bausteine bekommst du in deinem Paket, gestaltet für deine Firma.</p>
 
       <div class="fb-sec" id="unser-brandkit">
         <div class="fb-head">
@@ -906,6 +906,12 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
   const $ = (id) => document.getElementById(id);
   // Beispiele: Musterfirmen
   const brands = [
+    { label: "Website · echtes Projekt", name: "Glitchworks Studio", tagline: "Spielestudio aus Garbsen", style: "Verspielt & digital",
+      font: "'Space Grotesk', 'Arial Black', sans-serif", fontName: "Pixel-Logo & Grotesk", fontNote: "digital, verspielt, mit Glitch-Effekt", upper: true,
+      colors: [["Void", "#0B0B12"], ["Cyan", "#00E5FF"], ["Pink", "#FF2E88"]], mock: ["#0B0B12", "#F4F4F8", "#00E5FF"],
+      live: "https://glitchworks.de",
+      shots: [["img/glitchworks-1.jpg", "Startseite mit animiertem Pixel-Logo"], ["img/glitchworks-2.jpg", "Scroll-Szenen für beide Spiele, auch am Handy"]],
+      items: ["One-Pager mit Scroll-Animationen", "Animiertes Pixel-Logo & Favicon", "Eigene Szene für jedes Spiel", "Optimiert für Handy & Desktop", "Discord-Anbindung, Impressum & Datenschutz"] },
     { label: "Kaffeerösterei", name: "Röstwerk Kessler", tagline: "Kleine Rösterei in der Altstadt", style: "Warm & handwerklich",
       font: "Georgia, 'Times New Roman', serif", fontName: "Klassische Serif", fontNote: "edel, ruhig, mit Tradition",
       colors: [["Terrakotta", "#B5582F"], ["Creme", "#F3EBDD"], ["Espresso", "#3B2418"]], mock: ["#3B2418", "#F3EBDD", "#B5582F"],
@@ -915,12 +921,7 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
       font: "Inter, system-ui, sans-serif", fontName: "Moderne Sans", fontNote: "klar, freundlich, gut lesbar",
       colors: [["Nachtblau", "#14306B"], ["Himmelblau", "#4FB3E3"], ["Eisblau", "#D6ECF8"]], mock: ["#14306B", "#D6ECF8", "#4FB3E3"],
       shots: [["img/nordlicht-1.jpg", "Briefpapier & Terminkarte"], ["img/nordlicht-2.jpg", "Empfang mit Wandlogo"]],
-      items: ["Logo mit Ring-Symbol", "Briefpapier", "Terminkarten", "Wandlogo für den Empfang", "Vorlagen für Social Media"] },
-    { label: "Dachdecker", name: "Dachbau Kraft", tagline: "Dachdeckerei & Spenglerei", style: "Kräftig & direkt",
-      font: "'Space Grotesk', 'Arial Black', sans-serif", fontName: "Fette Grotesk", fontNote: "laut, stark, fällt auf", upper: true,
-      colors: [["Anthrazit", "#2A2D31"], ["Signalorange", "#F2701F"], ["Schiefer", "#6B7076"]], mock: ["#2A2D31", "#FFFFFF", "#F2701F"],
-      shots: [["img/kraft-1.jpg", "Visitenkarten, Klemmbrett & Helm"], ["img/kraft-2.jpg", "Fahrzeugbeschriftung"]],
-      items: ["Logo mit Dach-Symbol", "Visitenkarten", "Klemmbrett & Arbeitskleidung", "Fahrzeugbeschriftung", "Bauschild"] }
+      items: ["Logo mit Ring-Symbol", "Briefpapier", "Terminkarten", "Wandlogo für den Empfang", "Vorlagen für Social Media"] }
   ];
   const tabs = $("kit-tabs"), kit = $("kit");
   function renderKit(b) {
@@ -934,7 +935,7 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
           <div class="mock-name"><b style="font-family:${b.font}${b.upper ? ";text-transform:uppercase" : ""}">${b.name}</b><small>${b.tagline}</small></div>
           <div class="mock-foot">
             <span class="mock-sw" aria-hidden="true">${b.colors.map(([, h]) => `<i style="background:${h}"></i>`).join("")}</span>
-            <a class="mock-cta" href="#pakete">So eins für deine Firma <span aria-hidden="true">→</span></a>
+            ${b.live ? `<a class="mock-cta" href="${b.live}" target="_blank" rel="noopener">Live ansehen <span aria-hidden="true">↗</span></a>` : `<a class="mock-cta" href="#pakete">So eins für deine Firma <span aria-hidden="true">→</span></a>`}
           </div>
         </div>
       </div>
